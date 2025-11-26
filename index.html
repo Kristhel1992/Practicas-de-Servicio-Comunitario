@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Simulador De Practicas Comunitarias (módulos de 20)</title>
+  <style>
+    :root{--accent:#c62828}
+    body{font-family:Inter,system-ui,Arial;margin:0;background:#f6f7fb;color:#111}
+    header{background:#1f2937;color:#fff;padding:16px 20px}
+    .container{max-width:980px;margin:20px auto;padding:20px;background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(18,24,38,.08)}
+    .modules{display:flex;gap:8px;margin-bottom:16px}
+    .modules button{flex:1;padding:8px 10px;border-radius:6px;border:1px solid #ddd;background:#fff;cursor:pointer}
+    .modules button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .question{padding:12px;border-radius:6px;border:1px solid #eee;margin-bottom:12px}
+    .q-title{font-weight:600;margin-bottom:8px}
+    .options label{display:block;padding:8px;border-radius:6px;border:1px solid transparent;margin-bottom:6px;cursor:pointer}
+    .options input{margin-right:10px}
+    .correct{color:var(--accent);font-weight:700}
+    .show-correct .options label.correct{border-color:rgba(198,40,40,.12);background:linear-gradient(90deg,rgba(198,40,40,.03),transparent)}
+    .controls{display:flex;gap:8px;align-items:center;margin-top:12px}
+    .controls button{padding:8px 12px;border-radius:6px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+    .small{font-size:13px;color:#555}
+    .img-wrap{margin-top:8px}
+    img.inline-svg{max-width:240px;border:1px solid #eee;border-radius:6px}
+    footer{margin-top:18px;font-size:13px;color:#666;text-align:center}
+    @media (max-width:640px){.modules{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1 style="margin:0;font-size:18px">Simulador: Practicas Comunitarias — Módulos de 20</h1>
+  </header>
+  <main class="container">
+    <p class="small">Cada módulo contiene 20 preguntas. Marca una respuesta y usa <strong>Mostrar respuestas</strong> para ver las respuestas correctas (en rojo).</p>
+
+    <div class="modules" role="tablist">
+      <button id="btn-0" class="active" data-module="0">Módulo 1</button>
+      <button id="btn-1" data-module="1">Módulo 2</button>
+      <button id="btn-2" data-module="2">Módulo 3</button>
+    </div>
+
+    <div id="modules-container"></div>
+
+    <footer>Elaborado por Cristina G.</footer>
+  </main>
+
+  <script>
+    // Datos: 60 preguntas (3 módulos de 20)
+    const modules = [[],[],[]];
+
+    // Helper para añadir preguntas: text, [opts], indexCorrect (0-based), optional svg string
+    function add(qModule, text, opts, correctIndex, svg){
+      modules[qModule].push({text,opts,correctIndex,svg:svg||null});
+    }
+
+    // --- Módulo 1 (preguntas 1-20) ---
+    add(0, 'Qué implica el elemento de voluntariado en el servicio comunitario', ['La participación activa de la comunidad en actividades recreativas','La contribución desinteresada de tiempo y esfuerzo para el beneficio de la comunidad.','La promoción de la competencia individual para lograr objetivos personales.','La búsqueda de beneficios económicos para los participantes'],1);
+    add(0, 'Pertenecen al entorno gráfico de Scratch', ['Información del objeto seleccionado. Delete. Botón Iniciar .Botón Detener.','Bordes. Barra de herramientas. Botón Iniciar. Botón Detener','Información del objeto seleccionado. Barra de herramientas. Botón Iniciar. Botón Detener','Bordes. Barra de herramientas. Botón Iniciar. Botón Delete'],2);
+    add(0, 'Cuál es un beneficio de actualizar el reglamento de prácticas preprofesionales según los avances tecnológicos.', ['Aumentar la brecha digital entre estudiantes.','Facilitar el acceso a recursos y herramientas digitales relevantes.','Ignorar completamente las tendencias tecnológicas.','Aumentar la complejidad y la confusión del reglamento.'],1);
+    add(0, 'Qué representa la sigla "FODA" en el contexto del análisis laboral', ['Fortalezas, Obligaciones, Desafíos, Amenazas.','Funciones, Objetivos, Decisiones, Acciones.','Factores, Oportunidades, Desventajas, Avances.','Fortalezas, Oportunidades, Debilidades, Amenazas'],3);
+    add(0, 'Para qué sirven los disfraces', ['Para Editar rostros','Ninguno','Para darle movimiento a los objetos','Para colorear'],2);
+    add(0, 'Cuál es el propósito principal de revisar el reglamento de prácticas preprofesionales.', ['Cumplir con un requisito burocrático.','Adaptar las normativas a las necesidades y cambios actuales.','Reducir la carga de trabajo del personal administrativo.','Ignorar las sugerencias de los estudiantes.'],1);
+    add(0, 'Cuál es uno de los beneficios de establecer metas y objetivos claros al analizar un área de especialidad de interés.', ['Limitar el crecimiento personal y profesional.','Perder de vista la dirección deseada.','Mantener el enfoque y la motivación durante el proceso.','Evitar la planificación a largo plazo.'],2);
+    add(0, 'Qué aspecto debe considerarse al evaluar las oportunidades laborales en un área de especialidad de interés.', ['El salario inicial más alto disponible.','La demanda actual y futura de profesionales en ese campo.','La ubicación geográfica de las empresas relacionadas.','La preferencia personal de trabajar solo en proyectos independientes.'],1);
+    add(0, 'Qué implica el elemento de solidaridad en el servicio comunitario', ['La competencia entre individuos por recursos limitados.','El apoyo mutuo y la cooperación entre miembros de la comunidad.','La exclusión de ciertos grupos de la sociedad.','La búsqueda de beneficios individuales sin considerar las necesidades de los demás'],1);
+    add(0, 'Por qué es importante realizar un análisis de fortalezas y debilidades personales al explorar un área de especialidad.', ['Para ignorar los aspectos negativos de la propia habilidad.','Para destacar solo las habilidades existentes.','Para identificar oportunidades de desarrollo y áreas para mejorar.','Para minimizar la autoconciencia y la autocrítica.'],2);
+    add(0, 'Si quiero enviar mi objeto hacia (Arriba), ¿Cuántos grados debo de escribir?', ['-90','0','180','90'],1);
+    add(0, '¿Cómo se llama el personaje que introducimos en nuestro programa?', ['Objeto','Hexágono rojo','Bandera verde','Sonido'],1);
+    add(0, 'Dentro de Scratch, en la pestaña de CODIGO, podemos encontrar', ['Sonidos disponibles para usarlos en nuestros ejercicios','Disfraces para nuestros sprites','Órdenes de movimiento','9 categorias para programar con bloques'],3);
+    add(0, 'En qué etapa del desarrollo comunitario se identifican las necesidades, recursos y potencialidades de la comunidad', ['Evaluación de impacto','Implementación de programas','Diagnóstico comunitario','Evaluación de resultados.'],2);
+    add(0, 'Qué información se busca al realizar un diagnóstico situacional del área donde se realizarán las prácticas preprofesionales.', ['Datos irrelevantes para el proceso de aprendizaje.','Información detallada sobre la vida personal de los empleados.','Contexto laboral, necesidades y desafíos específicos del área.','Tendencias de entretenimiento en la región.'],2);
+    add(0, 'Cuando programo, utilizo mi razonamiento.....', ['Interpersonal','Opcional','Especial','Creativo'],3);
+    add(0, 'Por qué es importante considerar las tendencias y desarrollos actuales en el área de especialidad de interés.', ['Para evitar la innovación y el cambio.','Para mantenerse actualizado y relevante en el campo.','Para limitar el alcance de la exploración.','Para enfocarse únicamente en métodos tradicionales.'],1);
+    add(0, 'Al Presionar, se encuentra dentro de ___________________.', ['Operadores','Sensores','Control','Eventos'],3);
+    add(0, 'Qué aspecto debe considerarse al revisar el reglamento de prácticas preprofesionales en relación con las responsabilidades de los estudiantes.', ['Aumentar las horas de prácticas requeridas.','Reducir la supervisión del personal docente.','Clarificar las expectativas y obligaciones de los estudiantes durante las prácticas.','Eliminar por completo las evaluaciones de desempeño.'],2);
+    add(0, 'Puedo grabar audio en scratch', ['No','Si','--','--'],1);
+
+    // --- Módulo 2 (preguntas 21-40) ---
+    add(1, 'Al terminar de ejecutarse el siguiente programa, el objeto queda en la misma posición. (Verdadero/Falso)', ['Verdadero','Falso'],0);
+    add(1, 'Una variable es', ['Ninguno','Es una celda o pestaña que cambia de disfraz a lo largo del tiempo','Aquel elemento que altera su valor a lo largo del tiempo','Aquel elemento que mantiene constante su valor y nos sirve para definir las VIDAS'],2);
+    add(1, 'Rebotar si toca un borde, se encuentra dentro de ____________.', ['Movimiento','Sensores','Eventos','Operadores'],0);
+    add(1, 'La parte donde se muestra el objeto que estamos programando y sus distintos movimientos de acuerdo a nuestro código se denomina:', ['Objeto','Barra de herramientas','Scenario','Escritorio'],2);
+    add(1, 'Cuál es uno de los pasos clave en el análisis del área de especialidad de interés.', ['Ignorar la investigación previa.','Limitar la exploración a una sola fuente de información.','Investigar y recopilar información relevante sobre el área de interés.','Dejar de lado la reflexión personal.'],2);
+    add(1, 'Un programa de Scratch', ['Solo puede empezar pulsando la tecla COMENZAR','Puede comenzar pulsando la barra espaciadora exclusivamente','Pulsando el objeto','Puede comenzar pulsando la bandera verde superior'],3);
+    add(1, 'Este es un formato de imagen que acepta Scratch?', ['JPG','PPT','MM','ÑÑ'],0);
+    add(1, 'Cuál es la dirección (ángulo) que coloca Scratch a un objeto recién creado?', ['0 (Cero)','90','180','-90'],1);
+    add(1, 'Cuál de los siguientes NO es un ejemplo de responsabilidad social en el servicio comunitario', ['Donar alimentos a un banco de alimentos local','Participar en actividades de limpieza en el vecindario','Ofrecer tutorías gratuitas a estudiantes de bajos recursos.','Ofrecer tutorías gratuitas a estudiantes de bajos recursos. (repetido)'],3);
+    add(1, 'Qué tipo de actividades contribuyen al desarrollo sostenible de la comunidad', ['Usar productos desechables en lugar de reutilizables','Plantar árboles y crear jardines comunitarios.','Promover el consumo excesivo de recursos naturales','Ignorar los problemas ambientales locales.'],1);
+    add(1, 'Cuál de las siguientes NO es una etapa típica del desarrollo comunitario', ['Diagnóstico comunitario','Implementación de programas','Evaluación de impacto','Desarrollo individual.'],3);
+    add(1, 'Son elementos de la paleta de bloques de programación en Scratch:', ['Por Siempre y Movmiento','Al Presionar y Apariencia','Por Siempre y Al Presionar','Al entrar y Al Presionar'],2);
+    add(1, 'Cuál es el propósito principal de la etapa de planificación en el desarrollo comunitario', ['Establecer metas y objetivos claros para el proyecto','Evaluar el impacto de las acciones implementadas','Identificar las necesidades y recursos de la comunidad','Realizar estudios y análisis para diagnosticar la situación comunitaria.'],0);
+    add(1, 'Qué significa el elemento de responsabilidad social en el servicio comunitario', ['El reconocimiento de las diferencias individuales dentro de la comunidad','La promoción de la colaboración entre empresas y organizaciones comunitarias.','El compromiso de los individuos y grupos con el bienestar de la comunidad en su conjunto','La búsqueda de beneficios personales sin considerar el impacto en la comunidad.'],2);
+    add(1, '¿Qué puedo crear con Scratch?', ['Juegos','Historias interactivas propias','Animaciones','Todas las anteriores'],3);
+    add(1, 'Scratch Acepta audio', ['Para nada','Si','No','Nunca'],1);
+    add(1, 'Qué aspecto es fundamental al realizar un diagnóstico situacional de la entidad donde se realizarán las prácticas preprofesionales.', ['Ignorar la cultura organizacional.','Evaluar únicamente las áreas de mejora.','Analizar tanto los puntos fuertes como las áreas de oportunidad.','Limitar la investigación a una sola fuente de información.'],2);
+    add(1, 'Por qué es importante que los estudiantes participen en el proceso de revisión del reglamento de prácticas preprofesionales.', ['Para aumentar la carga de trabajo del personal administrativo.','Para garantizar que las normativas reflejen las necesidades y preocupaciones de los estudiantes.','Para evitar cualquier cambio en las normativas existentes.','Para disminuir la transparencia en el proceso.'],1);
+    add(1, 'Puedo grabar audio en scratch (propósito)', ['Para dar vida y envolvimiento a los objetos','Para mejor vista','Para ver opciones','Para cambiar'],0);
+    add(1, '¿Qué palabra(s) muestra el objeto al presionar la bandera?', ['¡Hola!','Hola;','Hola','Hasta Pronto'],3);
+    add(1, 'Cómo se le llama a las diferentes facetas o posiciones del objeto?', ['Hexágono rojo','Sonido','Disfraces','Bandera verde'],2);
+
+    // --- Módulo 3 (preguntas 41-60) ---
+    add(2, 'Cuál de las siguientes actividades promueve la inclusión y la diversidad en la comunidad', ['Organizar eventos exclusivos para un grupo étnico particular','Realizar actividades de intercambio cultural','Crear barreras arquitectónicas en espacios públicos','Promover la discriminación y el racismo'],1);
+    add(2, 'Qué etapa del desarrollo comunitario implica la ejecución de actividades y programas diseñados previamente', ['Evaluación de resultados','Implementación de programas','Evaluación de impacto','Diagnóstico comunitario.'],1);
+    add(2, 'Puedo hacer mis propios Juego en Scratch', ['Si','No'],0);
+    add(2, 'Scratch, necesita siempre internet para funcionar', ['Siempre con internet','Las dos opciones(con y sin internet)','Ninguno','No, se puede usar sin internet'],1);
+    add(2, 'Cuál es el propósito de la evaluación en un proyecto comunitario', ['Gastar tiempo innecesario.','Determinar qué tan bien se alcanzaron los objetivos','Ignorar los resultados obtenidos.','No tiene ningún propósito'],1);
+    add(2, 'Qué palabra(s) muestra el objeto Tiburón al presionar la bandera?', ['Hola tiburón','Hola','Mensaje','Ninguna de los anteriores'],2);
+    add(2, 'Un objeto es igual a un sprite', ['En programación no','Incorrecto','Correcto','Ninguno'],2);
+    add(2, 'En qué etapa del desarrollo comunitario se evalúa el éxito o fracaso de las acciones implementadas', ['Diagnóstico comunitario','Evaluación de resultados','Evaluación de impacto','Implementación de programas'],1);
+    add(2, '¿Ratón presionado?, se encuentra dentro de ____________.', ['Eventos','Movimiento','Sensores','Operadores'],2);
+    add(2, 'Scratch es una programación de tipo', ['Orientada a objetos','LINEAL','Ninguno'],0);
+    add(2, 'Cuál de las siguientes habilidades es fundamental para trabajar en equipo durante el servicio comunitario', ['Liderazgo','Comunicación','Competitividad','Individualismo.'],1);
+    add(2, 'Cambiar disfraz a …., se encuentra dentro de ____________.', ['Apariencia','Control','Mis bloques','Eventos'],0);
+    add(2, 'Son elementos de la paleta de "comandos del bloque Control" en Scratch:', ['Al entrar y Al Presionar','Por Siempre y Al Presionar','Por Siempre y Movimiento','Al Presionar y Apariencia'],2);
+    add(2, 'Qué papel juega la investigación sobre la empresa o la organización antes de comenzar las prácticas preprofesionales.', ['No es necesario realizar ninguna investigación previa.','Proporciona información valiosa sobre la misión, visión y valores de la empresa.','Reduce la necesidad de adaptación al entorno laboral.','Aumenta el aislamiento social en el lugar de trabajo.'],1);
+    add(2, 'Por qué es importante evaluar la cultura organizacional durante el diagnóstico situacional.', ['Para mantener el status quo.','Para ignorar las necesidades del personal.','Para comprender las normas, valores y prácticas compartidas dentro de la organización.','Para minimizar el compromiso del equipo.'],2);
+    add(2, 'Cuál de los siguientes NO es un elemento del servicio comunitario', ['Voluntariado','Responsabilidad social','Solidaridad','Competencia individual.'],3);
+    add(2, 'Cuántos botones tiene scratch', ['8','5','9','7'],0);
+    add(2, 'Qué aspecto es fundamental al analizar una situación respecto a las prácticas preprofesionales.', ['Experiencia laboral previa.','Conocimiento teórico profundo.','Comprensión del entorno laboral y las expectativas del empleador.','Habilidades de comunicación escrita.'],2);
+    add(2, 'Pregunta con imagen: Observa la figura y elige la dirección correcta para que el objeto mire hacia arriba.', ['-90','0','180','90'],1, `
+      <svg xmlns='http://www.w3.org/2000/svg' width='220' height='120' viewBox='0 0 220 120'>
+        <rect width='220' height='120' fill='#fff' stroke='#e6e6e6'/>
+        <g transform='translate(110,60)'>
+          <polygon points='0,-30 12,0 -12,0' fill='#1f78b4'/>
+          <circle cx='0' cy='30' r='6' fill='#444'/>
+        </g>
+      </svg>`);
+    add(2, 'Pregunta con imagen: ¿Esta figura está en posición inicial? (Verdadero/Falso)', ['Verdadero','Falso'],0, `
+      <svg xmlns='http://www.w3.org/2000/svg' width='240' height='100' viewBox='0 0 240 100'>
+        <rect width='240' height='100' fill='#fff' stroke='#e6e6e6'/>
+        <g transform='translate(40,20)'>
+          <rect x='0' y='0' width='80' height='60' rx='8' fill='#7fb77e'/>
+          <text x='10' y='36' font-size='14' fill='#fff'>Objeto</text>
+        </g>
+        <g transform='translate(140,20)'>
+          <rect x='0' y='0' width='80' height='60' rx='8' fill='#e08181'/>
+          <text x='12' y='36' font-size='14' fill='#fff'>Otro</text>
+        </g>
+      </svg>`);
+
+    // Render modules
+    const container = document.getElementById('modules-container');
+
+    function renderModule(idx){
+      container.innerHTML = '';
+      const mod = modules[idx];
+      const moduleDiv = document.createElement('div');
+      moduleDiv.id = 'module-'+idx;
+
+      mod.forEach((q,i)=>{
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question';
+        qDiv.dataset.qindex = i;
+
+        const qTitle = document.createElement('div');
+        qTitle.className = 'q-title';
+        qTitle.textContent = `${i+1}. ${q.text}`;
+        qDiv.appendChild(qTitle);
+
+        if(q.svg){
+          const imgWrap = document.createElement('div');
+          imgWrap.className = 'img-wrap';
+          imgWrap.innerHTML = q.svg;
+          qDiv.appendChild(imgWrap);
+        }
+
+        const opts = document.createElement('div');
+        opts.className = 'options';
+
+        q.opts.forEach((opt,j)=>{
+          const id = `m${idx}q${i}o${j}`;
+          const lbl = document.createElement('label');
+          lbl.htmlFor = id;
+          lbl.innerHTML = `<input type='radio' name='m${idx}q${i}' id='${id}' value='${j}'> ${opt}`;
+          lbl.dataset.optIndex = j;
+          opts.appendChild(lbl);
+        });
+
+        qDiv.appendChild(opts);
+        moduleDiv.appendChild(qDiv);
+      });
+
+      // Controls
+      const controls = document.createElement('div');
+      controls.className = 'controls';
+      const showBtn = document.createElement('button');
+      showBtn.textContent = 'Mostrar respuestas';
+      showBtn.onclick = ()=>{ revealAnswers(idx); };
+      // Finalizar botón
+      const finishBtn = document.createElement('button');
+      finishBtn.style.background='#0d6efd';
+      finishBtn.textContent='Finalizar módulo';
+      finishBtn.onclick = ()=>{ revealAnswers(idx); window.scrollTo({top:0,behavior:'smooth'}); };
+      controls.appendChild(finishBtn);
+
+      controls.appendChild(showBtn);
+
+      const resetBtn = document.createElement('button');
+      resetBtn.style.background='#6b7280'; resetBtn.textContent='Reiniciar';
+      resetBtn.onclick = ()=>{ resetModule(idx); };
+      controls.appendChild(resetBtn);
+
+      const scoreSpan = document.createElement('div');
+      scoreSpan.className='small'; scoreSpan.id = `score-${idx}`;
+      scoreSpan.textContent = '';
+      controls.appendChild(scoreSpan);
+
+      moduleDiv.appendChild(controls);
+
+      container.appendChild(moduleDiv);
+    }
+
+    function revealAnswers(moduleIndex){
+      const mod = modules[moduleIndex];
+      const moduleEl = document.getElementById('module-'+moduleIndex);
+      moduleEl.classList.add('show-correct');
+      let correctCount = 0;
+
+      mod.forEach((q,i)=>{
+        const qEl = moduleEl.querySelector(`[data-qindex='${i}']`);
+        const labels = qEl.querySelectorAll('.options label');
+        labels.forEach(lbl=> lbl.classList.remove('correct','selected-wrong'));
+        labels.forEach(lbl=>{
+          const optIdx = Number(lbl.dataset.optIndex);
+          if(optIdx === q.correctIndex){
+            lbl.classList.add('correct');
+            // style answer text red
+            lbl.style.color = 'var(--accent)';
+          }
+          const input = lbl.querySelector('input');
+          if(input.checked){
+            if(optIdx === q.correctIndex){ correctCount++; }
+            else{ lbl.style.opacity='0.7'; }
+          }
+        });
+      });
+
+      const scoreEl = document.getElementById(`score-${moduleIndex}`);
+      scoreEl.textContent = `Respuestas correctas seleccionadas: ${correctCount} de ${mod.length}`;
+    }
+
+    function resetModule(moduleIndex){
+      const moduleEl = document.getElementById('module-'+moduleIndex);
+      moduleEl.classList.remove('show-correct');
+      moduleEl.querySelectorAll('input[type=radio]').forEach(r=> r.checked = false);
+      moduleEl.querySelectorAll('.options label').forEach(lbl=>{ lbl.classList.remove('correct'); lbl.style.color=''; lbl.style.opacity=''; });
+      const scoreEl = document.getElementById(`score-${moduleIndex}`);
+      scoreEl.textContent = '';
+    }
+
+    // Initial render
+    renderModule(0);
+
+    // Module tab buttons
+    document.querySelectorAll('.modules button').forEach(btn=>{
+      btn.addEventListener('click', e=>{
+        document.querySelectorAll('.modules button').forEach(b=>b.classList.remove('active'));
+        e.currentTarget.classList.add('active');
+        const idx = Number(e.currentTarget.dataset.module);
+        renderModule(idx);
+      });
+    });
+
+  </script>
+</body>
+</html>
